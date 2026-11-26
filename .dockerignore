@@ -1,12 +1,5 @@
-.git
-.gitignore
-.vs
-.vscode
-build
-cmake-build-*
-uploads
-**/__pycache__
-**/*.py[cod]
-*.exe
-*.dll
-*.so
+**
+!CMakeLists.txt
+!GRPC_Server.cc
+!proto/
+!proto/**

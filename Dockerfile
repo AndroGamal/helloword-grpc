@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY CMakeLists.txt GRPC_Server.cc grpc_client.cc ./
+COPY CMakeLists.txt GRPC_Server.cc ./
 COPY proto/ ./proto/
 
 RUN cmake -S . -B build \

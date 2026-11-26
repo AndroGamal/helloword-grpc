@@ -2,12 +2,19 @@
 #include <grpcpp/grpcpp.h>
 #include "hello.grpc.pb.h"
 
+#include <chrono>
+#include <cstdlib>
 #include <iostream>
 #include <memory>
+#include <string>
 
 int main() {
+    const char* configuredAddress = std::getenv("GRPC_SERVER_ADDRESS");
+    const std::string serverAddress =
+        configuredAddress == nullptr ? "127.0.0.1:8080" : configuredAddress;
+
     auto channel = grpc::CreateChannel(
-        "127.0.0.1:50051",
+        serverAddress,
         grpc::InsecureChannelCredentials()
     );
 
@@ -18,12 +25,16 @@ int main() {
 
     hello::HelloReply reply;
     grpc::ClientContext context;
+    context.set_deadline(
+        std::chrono::system_clock::now() + std::chrono::seconds(5)
+    );
 
     grpc::Status status =
         stub->SayHello(&context, request, &reply);
 
     if (!status.ok()) {
         std::cerr << "gRPC error: "
+                  << status.error_code() << ": "
                   << status.error_message() << '\n';
         return 1;
     }

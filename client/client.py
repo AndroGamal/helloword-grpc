@@ -6,18 +6,29 @@ import hello_pb2
 import hello_pb2_grpc
 
 
-SERVER_ADDRESS = os.environ.get(
-    "GRPC_SERVER_ADDRESS",
-    "helloword-grpc-git.andro.blitz.cloud:443",
-)
+SERVER_ADDRESS = os.environ.get("GRPC_SERVER_ADDRESS", "127.0.0.1:8080")
+USE_TLS = os.environ.get("GRPC_USE_TLS", "").strip().lower() in {"1", "true"}
 CONNECTION_TIMEOUT_SECONDS = 10
 RPC_TIMEOUT_SECONDS = 10
 
 
 def main():
-    credentials = grpc.ssl_channel_credentials()
+    if not SERVER_ADDRESS:
+        print(
+            "Set GRPC_SERVER_ADDRESS to your gRPC host and port "
+            "(for example, service.example:443).",
+            file=sys.stderr,
+        )
+        return 2
 
-    with grpc.secure_channel(SERVER_ADDRESS, credentials) as channel:
+    if USE_TLS:
+        channel = grpc.secure_channel(
+            SERVER_ADDRESS, grpc.ssl_channel_credentials()
+        )
+    else:
+        channel = grpc.insecure_channel(SERVER_ADDRESS)
+
+    with channel:
         try:
             grpc.channel_ready_future(channel).result(
                 timeout=CONNECTION_TIMEOUT_SECONDS
@@ -48,4 +59,5 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # raise SystemExit(main())
+    SystemExit(main())

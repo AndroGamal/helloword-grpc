@@ -1,5 +1,4 @@
 # ninja log v7
-3866	4070	8144102547799685	super_ads_api.exe	a65ceb9e74a59b5b
 24	4143	8144102509379944	test/CMakeFiles/super_ads_api_test.dir/test_main.cc.obj	70248886dbcfdd49
 4143	4357	8144102550555799	test/super_ads_api_test.exe	59ccda454c25c503
 43	2016	8145021861319701	generated/hello.pb.cc	27746494ef03f4cf
@@ -10,11 +9,11 @@
 43	2016	8145021861319701	D:/ads/Super_ads_api(c++,grpc)/super_ads_api/build/generated/hello.pb.h	27746494ef03f4cf
 43	2016	8145021861319701	D:/ads/Super_ads_api(c++,grpc)/super_ads_api/build/generated/hello.grpc.pb.cc	27746494ef03f4cf
 43	2016	8145021861319701	D:/ads/Super_ads_api(c++,grpc)/super_ads_api/build/generated/hello.grpc.pb.h	27746494ef03f4cf
-37	4515	8153692836178418	CMakeFiles/hello_proto.dir/generated/hello.pb.cc.obj	95d1d6f0281cbea0
+16	3718	8173187568082143	CMakeFiles/hello_proto.dir/generated/hello.pb.cc.obj	95d1d6f0281cbea0
 2026	9689	8145021861489242	CMakeFiles/grpc_hello_server.dir/grpc_server.cc.obj	881be5a82de6049
-2031	9731	8145021861544175	CMakeFiles/grpc_hello_client.dir/grpc_client.cc.obj	ec825f85ee2f9cd7
-41	9594	8153692836218398	CMakeFiles/hello_proto.dir/generated/hello.grpc.pb.cc.obj	c97fa340e5491d46
-9595	9819	8153692931755246	libhello_proto.a	1f3f90160642db2b
-11733	12284	8145021958472141	grpc_hello_client.exe	939fcd45250629b9
-12165	12601	8153692957451293	grpc_hello_server.exe	81314aa3fece3f0
-4516	12165	8153692880966016	CMakeFiles/grpc_hello_server.dir/GRPC_Server.cc.obj	a5880425f90234cb
+32	6343	8173187568240509	CMakeFiles/grpc_hello_client.dir/grpc_client.cc.obj	b9c56ad90f2880b6
+23	7411	8173187568151743	CMakeFiles/hello_proto.dir/generated/hello.grpc.pb.cc.obj	c97fa340e5491d46
+7411	7580	8173187642014400	libhello_proto.a	1f3f90160642db2b
+43	1302	8173331199195156	grpc_hello_client.exe	283cd3e8471272b7
+32	1312	8173331199005318	grpc_hello_server.exe	81314aa3fece3f0
+27	6583	8173187568190478	CMakeFiles/grpc_hello_server.dir/GRPC_Server.cc.obj	a5880425f90234cb

@@ -54,15 +54,36 @@ with the hosting provider. If the gateway only proxies ordinary HTTP, this
 server cannot be reached through it as native gRPC; adding Envoy inside the
 container does not fix a gateway that rejects HTTP/2 gRPC before forwarding.
 
-The current public client target is configurable with `GRPC_SERVER_ADDRESS`:
+## Deploy on SnapDeploy
 
-```sh
-GRPC_SERVER_ADDRESS=your-service.example:443 python client/client.py
+Connect this GitHub repository in SnapDeploy and deploy it using the root
+`Dockerfile`. The image builds only `grpc_hello_server`; no Docker Compose file
+or Drogon installation is needed. SnapDeploy builds repository Dockerfiles for
+ARM64, which is supported by the Ubuntu base images and packages used here.
+The image exposes port `8080`, and the server reads the platform-provided
+`PORT` value and binds to `0.0.0.0`.
+
+SnapDeploy's [Docker hosting guide](https://snapdeploy.dev/docker-hosting)
+documents root Dockerfiles, ARM64 builds, and routing to the declared container
+port. Its public docs do not specify native gRPC ingress or a gRPC-aware health
+check. Before relying on the public endpoint, confirm with SnapDeploy that its
+gateway forwards HTTP/2 gRPC (`application/grpc` and trailers) and that its
+health check supports gRPC. A generic HTTP `GET /` health check cannot verify
+this server; a successful image build alone does not establish that public RPC
+calls will work.
+
+After deployment, use the public hostname and TLS port for the Python client:
+
+```powershell
+python -m pip install grpcio protobuf
+$env:GRPC_SERVER_ADDRESS = "your-service.containers.snapdeploy.app:443"
+$env:GRPC_USE_TLS = "true"
+python client\client.py
 ```
 
-Use the public hostname and TLS port, without an `https://` prefix. The Python
-client enforces connection and RPC timeouts and prints the gRPC status, details,
-and debug string on failure.
+Do not include `https://`. The Python client uses TLS when `GRPC_USE_TLS` is
+`true`; locally it defaults to `127.0.0.1:8080` without TLS. It enforces
+connection and RPC timeouts and reports gRPC errors.
 
 ## Build the gRPC target without Drogon
 
